@@ -40,20 +40,29 @@ export function initManifesto() {
     const fade = gsap.utils.clamp(0, 1, (p - 0.72) / 0.12); // los demás se apagan
     const cx = W / 2, cy = H * 0.74;
     const step = S * z;
-    const ni = Math.ceil(cx / step) + 1, nj = Math.ceil(cy / step) + 1;
+    const ni = Math.ceil(cx / step) + 1, nj = Math.ceil(Math.max(cy, H - cy) / step) + 1;
     const r = Math.min(1.9 + z * 0.2, 7);
+    // los puntos se agrupan en 8 niveles de opacidad: 8 fill() por cuadro en vez de miles de cambios de color
+    const B = 8;
+    const paths: Path2D[] = Array.from({ length: B }, () => new Path2D());
+    const k = 1 - fade * 0.85;
+    const tt = now * 0.0012;
     for (let i = -ni; i <= ni; i++) {
       for (let j = -nj; j <= nj; j++) {
         if (i === 0 && j === 0) continue;
         const h = hash(i, j);
-        const jx = (hash(j, i) - 0.5) * 0.7, jy = (h - 0.5) * 0.7;
-        const x = cx + (i + jx) * step, y = cy + (j + jy) * step;
-        const tw = 0.55 + 0.45 * Math.sin(now * 0.0012 + h * 40);
-        const a = (0.16 + h * 0.36) * tw * (1 - fade * 0.85);
-        if (a < 0.02) continue;
-        ctx.fillStyle = `rgba(236,230,218,${a.toFixed(3)})`;
-        ctx.fillRect(x - r / 2, y - r / 2, r, r);
+        const x = cx + (i + (hash(j, i) - 0.5) * 0.7) * step, y = cy + (j + (h - 0.5) * 0.7) * step;
+        if (x < -r || x > W + r || y < -r || y > H + r) continue;
+        const tw = 0.6 + 0.4 * Math.sin(tt + h * 40);
+        const a = (0.16 + h * 0.36) * tw;
+        paths[Math.min(B - 1, (a / 0.52 * B) | 0)].rect(x - r / 2, y - r / 2, r, r);
       }
+    }
+    for (let b = 0; b < B; b++) {
+      const a = ((b + 0.5) / B) * 0.52 * k;
+      if (a < 0.015) continue;
+      ctx.fillStyle = `rgba(236,230,218,${a.toFixed(3)})`;
+      ctx.fill(paths[b]);
     }
     // vos
     const glow = gsap.utils.clamp(0, 1, (p - 0.6) / 0.2);
@@ -70,7 +79,8 @@ export function initManifesto() {
     ctx.beginPath(); ctx.arc(cx, cy, yr, 0, Math.PI * 2); ctx.fill();
   }
 
-  const loop = (t: number) => { render(t); raf = visible ? requestAnimationFrame(loop) : 0; };
+  let odd = false;
+  const loop = (t: number) => { odd = !odd; if (odd) render(t); raf = visible ? requestAnimationFrame(loop) : 0; };
 
   const seg = [0, 0.13, 0.26, 0.39, 0.52, 0.65];
   const setText = () => {
@@ -80,10 +90,10 @@ export function initManifesto() {
       el.style.opacity = String(o);
       el.style.transform = `translate3d(0, ${(1 - o) * (p < (a + b) / 2 ? 24 : -24)}px, 0)`;
     });
-    const so = gsap.utils.clamp(0, 1, (p - 0.7) / 0.06);
+    const so = gsap.utils.clamp(0, 1, (p - 0.655) / 0.05);
     stat.style.opacity = String(so);
     stat.style.transform = `translate3d(0, ${(1 - so) * 30}px, 0) scale(${0.96 + so * 0.04})`;
-    const yo = gsap.utils.clamp(0, 1, (p - 0.86) / 0.06);
+    const yo = gsap.utils.clamp(0, 1, (p - 0.84) / 0.06);
     you.style.opacity = String(yo);
     stat.style.filter = `blur(${yo * 0}px)`;
     if (yo > 0) stat.style.transform += ` translate3d(0, ${-yo * 18}vh, 0)`;
@@ -95,9 +105,8 @@ export function initManifesto() {
   window.addEventListener('resize', resize, { passive: true });
 
   if (reduced()) {
-    p = 1; setText(); render(0);
-    lines.forEach((el) => (el.style.position = 'static'));
-    return;
+    p = 1; render(0);
+    return; // con movimiento reducido el CSS muestra todo apilado
   }
 
   ScrollTrigger.create({

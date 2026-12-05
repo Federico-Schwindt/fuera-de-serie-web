@@ -8,10 +8,10 @@ Propuesta de diseño (no oficial) para **Fuera de Serie**, perfumes en microlote
 
 ## Qué tiene
 
-- **Hero guiado por el scroll:** secuencia de cuadros de un plano cinematográfico (lámpara, frasco Nº 08) que avanza con el scroll, con titular "todos huelen igual. vos, no."
+- **Hero en video:** plano cinematográfico en loop sin corte (lámpara, frasco Nº 08), con intro de "apertura del expediente" y acercamiento suave con el scroll.
 - **1 de cada 580.834:** campo de puntos (la población) que se acerca hasta un solo punto naranja.
 - **Informe de investigación:** memo de Jere y Abril, polaroids del laboratorio unidas por un hilo, tabla de datos.
-- **Cómo se construye un fuera de serie (3D, three.js):** el frasco de 5 ml se llena con fondo, corazón y salida, se macera y se cierra con su etiqueta numerada.
+- **Cómo se construye un fuera de serie:** seis capítulos de video fotorrealista (vidrio, fondo, corazón, salida, maceración, lote numerado) que avanzan con el scroll.
 - **Edición 001:** ocho expedientes en scroll horizontal, con lupa sobre las fotos. Las notas están tachadas hasta que la persona entra a la lista.
 - **Expediente 08:** linterna UV que revela pistas, cuenta regresiva y revelado solo para la lista.
 - **Kit descubrimiento + precios por etapa:** preventa (−15% pagando por adelantado) → apertura (solo lista) → remanente (+10%).
@@ -36,4 +36,4 @@ npm run dev
 
 Deploy: GitHub Actions publica `dist/` en GitHub Pages en cada push a `main`.
 
-Stack: Astro · GSAP + ScrollTrigger · Lenis · three.js · Outfit + Courier Prime.
+Stack: Astro · GSAP + ScrollTrigger · Lenis · video H.264/VP9 · Outfit + Courier Prime.

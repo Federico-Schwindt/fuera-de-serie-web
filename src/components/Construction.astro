@@ -1,40 +1,46 @@
 ---
-import { Picture } from 'astro:assets';
-import { img } from '../lib/img';
+import { BASE } from '../lib/img';
 const steps = [
-  { k: 'Paso 01', h: 'El vidrio.', p: '5 ml, vidrio grueso y atomizador negro. Lo justo para probarlo en tu piel, no en un papel.' },
-  { k: 'Paso 02', h: 'El fondo.', p: 'Lo que queda horas después: maderas, ámbar, vainilla. Es lo primero que se pesa.' },
-  { k: 'Paso 03', h: 'El corazón.', p: 'La personalidad. Flores, especias, cuero. Aparece a los veinte minutos y se queda.' },
+  { k: 'Paso 01', h: 'El vidrio.', p: 'Vidrio grueso de 5 ml. Lo justo para probarlo en tu piel, no en un papel.' },
+  { k: 'Paso 02', h: 'El fondo.', p: 'Lo que queda horas después: maderas, ámbar, resinas. Es lo primero que se pesa, gota por gota.' },
+  { k: 'Paso 03', h: 'El corazón.', p: 'La personalidad: flores, especias, cuero. Aparece a los veinte minutos y se queda.' },
   { k: 'Paso 04', h: 'La salida.', p: 'El primer impacto: cítricos, pimientas, verdes. Dura poco y engaña a propósito.' },
-  { k: 'Paso 05', h: 'Maceración.', p: 'Semanas de reposo en oscuridad. Las capas dejan de ser capas y se vuelve una sola cosa.' },
-  { k: 'Paso 06', h: 'Lote numerado.', p: 'Cada frasco lleva su número. El 37 de 80 es tuyo y de nadie más.' },
+  { k: 'Paso 05', h: 'Maceración.', p: 'Semanas de reposo en oscuridad. Las capas dejan de ser capas y se vuelven una sola cosa.' },
+  { k: 'Paso 06', h: 'Lote numerado.', p: 'Atomizador, tubo y etiqueta escrita a máquina. El 37 de 80 es tuyo y de nadie más.' },
 ];
 const rail = ['Vidrio', 'Fondo', 'Corazón', 'Salida', 'Maceración', 'Lote'];
 ---
 <section class="s s--dark build" id="construccion" data-theme="dark" aria-labelledby="build-t">
   <div class="build-stick">
-    <canvas class="build-canvas" aria-hidden="true"></canvas>
-    <div class="build-fallback" aria-hidden="true">
-      <Picture src={img('master_a')} alt="" widths={[600, 1000]} sizes="40vw" formats={['webp']} loading="lazy" />
+    <div class="build-media" aria-hidden="true">
+      {steps.map((_, i) => (
+        <div class={`chap${i === 0 ? ' on' : ''}`} data-chap={i}>
+          <picture>
+            <source media="(max-width: 900px)" srcset={`${BASE}media/chap/c${i + 1}-m.webp`} />
+            <img src={`${BASE}media/chap/c${i + 1}.webp`} alt="" width="1600" height="900" loading="lazy" decoding="async" />
+          </picture>
+          <video muted playsinline preload="none" disablepictureinpicture data-d={`${BASE}media/chap/c${i + 1}.mp4`} data-m={`${BASE}media/chap/c${i + 1}-m.mp4`}></video>
+        </div>
+      ))}
     </div>
     <div class="build-ui">
       <div class="build-title">
-        <div class="s-head"><span class="marker">03</span><span class="k">El proceso</span></div>
-        <h2 id="build-t" class="d-m" style="margin-top:18px">cómo se construye un fuera de serie.</h2>
+        <div class="s-head"><span class="marker">02</span><span class="k">El proceso</span></div>
+        <h2 id="build-t" class="d-m" style="margin-top:18px">cómo se construye<br />un fuera de serie.</h2>
       </div>
       <ol class="build-rail" aria-hidden="true">
-        {rail.map((r, i) => <li data-rail={i}>{String(i + 1).padStart(2, '0')} · {r}</li>)}
+        {rail.map((r, i) => <li data-rail={i}><span>{String(i + 1).padStart(2, '0')}</span> {r}</li>)}
       </ol>
       <div class="build-steps">
         {steps.map((s, i) => (
           <div class="bstep" data-bstep={i}>
-            <span class="k">{s.k}</span>
+            <span class="k">{s.k} / 06</span>
             <h3 class="d-s">{s.h}</h3>
             <p class="typed">{s.p}</p>
           </div>
         ))}
+        <span class="build-prog" aria-hidden="true"><i data-build-prog></i></span>
       </div>
-      <div class="build-tags" aria-hidden="true"></div>
     </div>
   </div>
 </section>

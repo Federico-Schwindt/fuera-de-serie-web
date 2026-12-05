@@ -6,15 +6,15 @@ const fem = FRAGRANCES.filter((f) => f.kit === 'fem');
 const masc = FRAGRANCES.filter((f) => f.kit === 'masc');
 const cards = [
   { kit: KITS.fem, list: fem.map((f) => ({ n: f.n, t: f.name })), alt: 'Caja negra abierta con cuatro frascos de 5 ml numerados del 01 al 04 y una tarjeta que dice kit descubrimiento femenino' },
-  { kit: KITS.masc, list: [...masc.map((f) => ({ n: f.n, t: f.name })), { n: '08', t: '████████ · clasificado' }], alt: 'Caja negra abierta con cuatro frascos de 5 ml, del 05 al 07 y un cuarto tapado con cinta negra que dice clasificado' },
+  { kit: KITS.masc, list: [...masc.map((f) => ({ n: f.n, t: f.name })), { n: '08', t: '', x: true }], alt: 'Caja negra abierta con cuatro frascos de 5 ml, del 05 al 07 y un cuarto tapado con cinta negra que dice clasificado' },
 ];
 ---
 <section class="s s--paper kit" id="kit" data-theme="paper" aria-labelledby="kit-t">
   <div class="wrap">
     <div class="kit-head">
       <div>
-        <div class="s-head rv"><span class="marker">06</span><span class="k">Primer lanzamiento</span></div>
-        <h2 id="kit-t" class="d-l rv" style="margin-top:22px">empezá por el<br /><span class="u-o">kit descubrimiento.</span></h2>
+        <div class="s-head rv"><span class="marker">04</span><span class="k">Primer lanzamiento</span></div>
+        <h2 id="kit-t" class="d-l rv" style="margin-top:22px">empezá por el kit<br /><span class="u-o">descubrimiento.</span></h2>
       </div>
       <p class="typed rv">Cuatro fragancias de 5 ml en una caja de evidencia numerada. Para descubrir en tu piel toda la carpeta que elijas, antes de que se agote.</p>
     </div>
@@ -24,11 +24,11 @@ const cards = [
           <figure><Picture src={img(kit.img!)} alt={alt} widths={[640, 1100, 1600]} sizes="(max-width: 900px) 100vw, 48vw" formats={['avif', 'webp']} loading="lazy" decoding="async" /></figure>
           <div class="kcard-b">
             <div class="kcard-t"><h3 class="d-s" style="margin:0">{kit.name}</h3><span class="k" style="opacity:.6">{kit.content}</span></div>
-            <ol>{list.map((l) => <li><span>{l.n}</span>{l.t}</li>)}</ol>
+            <ol>{list.map((l: any) => <li data-kit-item={l.n}><span>{l.n}</span>{l.x ? <><b class="redact" aria-hidden="true">████████</b><i class="sr-only">nombre clasificado</i> · clasificado</> : l.t}</li>)}</ol>
             <div class="price" data-price={kit.price}>
               <span class="k" data-price-label>Preventa pagando ahora · −15%</span>
               <span class="now" data-price-now>{money(prepayPrice(kit.price))}</span>
-              <span class="was" data-price-was>{money(kit.price)} precio de lanzamiento</span>
+              <span class="was" data-price-was><s>{money(kit.price)}</s> precio de lanzamiento</span>
             </div>
             <a class="btn" href="#lista" data-cta data-pick={kit.id} style="justify-self:start">Reservar esta carpeta <span class="arr" aria-hidden="true">→</span></a>
           </div>
@@ -36,13 +36,14 @@ const cards = [
       ))}
     </div>
     <div class="kfull rv">
-      <span class="marker">08</span>
-      <div><p class="d-s">Expediente completo · las dos carpetas.</p><p class="typed" style="margin:6px 0 0;color:var(--fg-p2)">8 × 5 ml. Incluye el acceso al 08 el día que se revela.</p></div>
+      <span class="marker">×2</span>
+      <div><p class="d-s">Expediente completo · las dos carpetas.</p><p class="typed" style="margin:6px 0 0;color:var(--fg-p2)">8 × 5 ml. Las ocho fragancias, incluido el 08.</p></div>
       <div class="price" data-price={KITS.full.price} style="color:var(--fg-p)">
         <span class="k" data-price-label style="color:var(--orange-ink)">Preventa · −15%</span>
         <span class="now" data-price-now>{money(prepayPrice(KITS.full.price))}</span>
-        <span class="was" data-price-was style="color:var(--fg-p2)">{money(KITS.full.price)}</span>
+        <span class="was" data-price-was style="color:var(--fg-p2)"><s>{money(KITS.full.price)}</s></span>
       </div>
+      <a class="btn" href="#lista" data-cta data-pick="full">Reservar las dos <span class="arr" aria-hidden="true">→</span></a>
     </div>
 
     <div class="ladder rv" data-ladder aria-label="Etapas de precio">

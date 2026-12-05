@@ -5,11 +5,13 @@ import { BASE } from '../lib/img';
   <div class="hero">
     <div class="hero-media" aria-hidden="true">
       <picture>
-        <source media="(max-width: 900px)" srcset={`${BASE}media/hero/m/001.webp`} />
-        <img class="hero-poster" src={`${BASE}media/hero/d/001.webp`} alt="" width="1600" height="900" fetchpriority="high" decoding="async" />
+        <source media="(max-width: 900px)" srcset={`${BASE}media/hero-poster-m.webp`} />
+        <img class="hero-poster" src={`${BASE}media/hero-poster.webp`} alt="" width="1600" height="900" fetchpriority="high" decoding="async" />
       </picture>
-      <canvas class="hero-canvas" data-frames={`${BASE}media/hero/`} data-count="73"></canvas>
+      <video class="hero-video" muted playsinline loop preload="none" disablepictureinpicture
+        data-d={`${BASE}media/hero-loop.mp4`} data-m={`${BASE}media/hero-loop-m.mp4`}></video>
     </div>
+    <div class="hero-rec" aria-hidden="true"><span class="rec"><i></i>rec <b data-rec>00:00</b></span><span class="exp">exp. <em>08</em> / 08 · el último</span></div>
 
     <div class="wrap hero-in">
       <div class="hero-k">
@@ -24,14 +26,15 @@ import { BASE } from '../lib/img';
       </h1>
       <div class="hero-low">
         <div>
-          <p class="hero-lead typed">Ocho perfumes que no existen en ningún otro lado, fabricados en microlotes de <b>80 frascos</b>. La primera edición se abre el <b>17 de diciembre</b> y se vende <b>solo a la lista de espera</b>.</p>
+          <p class="hero-lead typed">Ocho perfumes que no existen en ningún otro lado, en microlotes de <b>80 frascos</b>. Empezá por el <b>kit descubrimiento</b> (4 × 5 ml) desde <b>$ 63.665 en preventa</b>. Se abre el <b>17 de diciembre</b>, solo para la lista de espera.</p>
           <div class="hero-cta">
             <a class="btn" href="#lista" data-cta>Entrar a la lista <span class="arr" aria-hidden="true">→</span></a>
-            <a class="link" href="#coleccion">Abrir el expediente</a>
+            <a class="link" href="#coleccion">Ver la colección</a>
           </div>
+          <p class="hero-micro k">Anotarte es gratis · te lleva un minuto · cupos por etapa</p>
         </div>
         <div class="cd-box">
-          <p class="k" style="margin:0 0 14px;opacity:.7">El expediente se abre en</p>
+          <p class="k" style="margin:0 0 14px;opacity:.7" data-cd-label>La venta se abre en</p>
           <div class="cd" data-cd role="timer" aria-live="off">
             <div><b data-u="d">--</b><small>días</small></div><i>:</i>
             <div><b data-u="h">--</b><small>horas</small></div><i>:</i>
@@ -46,7 +49,7 @@ import { BASE } from '../lib/img';
         <span class="k"><b>08</b> fragancias</span>
         <span class="k"><b>80</b> frascos por fragancia</span>
         <span class="k"><b>−15%</b> pagando por adelantado</span>
-        <span class="k">Envíos a todo el país</span>
+        <span class="k">Kit descubrimiento <b>4 × 5 ml</b></span>
       </div>
     </div>
   </div>

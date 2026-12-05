@@ -38,11 +38,12 @@ export const setFicha = (f: Ficha) => {
   window.dispatchEvent(new CustomEvent('fds:access', { detail: f }));
 };
 
-export const demoOpen = () => store.get(OPEN_KEY) === '1';
-export const setDemoOpen = () => { store.set(OPEN_KEY, '1'); window.dispatchEvent(new CustomEvent('fds:open')); };
+const openTs = () => Number(store.get(OPEN_KEY) || 0);
+export const demoOpen = () => openTs() > 0;
+export const setDemoOpen = () => { if (!demoOpen()) store.set(OPEN_KEY, String(Date.now())); window.dispatchEvent(new CustomEvent('fds:open')); };
 export const resetDemo = () => { store.del(KEY); store.del(OPEN_KEY); memFicha = null; };
 
-export const launchAt = () => (demoOpen() ? Date.now() - 1000 : Date.parse(LAUNCH_ISO));
+export const launchAt = () => (demoOpen() ? openTs() : Date.parse(LAUNCH_ISO));
 export const isOpen = () => Date.now() >= launchAt();
 /** 0 preventa · 1 apertura (solo lista) · 2 remanente */
 export const stageNow = () => {
@@ -50,8 +51,14 @@ export const stageNow = () => {
   if (demoOpen()) return 1;
   return Date.now() < Date.parse(STAGE2_END_ISO) ? 1 : 2;
 };
-export const stageEnd = () => (stageNow() === 0 ? launchAt() : stageNow() === 1 ? Date.parse(STAGE2_END_ISO) : 0);
+/** la etapa 02 dura 48 h desde la apertura */
+export const stageEnd = () => (stageNow() === 0 ? launchAt() : stageNow() === 1 ? (demoOpen() ? launchAt() + 48 * 3600e3 : Date.parse(STAGE2_END_ISO)) : 0);
 
+/** H.264 donde se pueda (Safari, Chrome, Edge); VP9/WebM en navegadores sin códecs propietarios */
+export const videoSrc = (mp4: string) => {
+  const v = document.createElement('video');
+  return v.canPlayType('video/mp4; codecs="avc1.640028"') ? mp4 : mp4.replace(/\.mp4$/, '.webm');
+};
 export const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const finePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 export const isDesktop = () => window.matchMedia('(min-width: 901px)').matches;

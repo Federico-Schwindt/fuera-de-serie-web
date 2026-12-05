@@ -17,7 +17,7 @@ gsap.registerPlugin(ScrollTrigger);
 // ── scroll suave (no con reduced motion)
 let lenis: Lenis | null = null;
 if (!reduced()) {
-  lenis = new Lenis({ lerp: 0.11, smoothWheel: true });
+  lenis = new Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 1 });
   (window as any).__lenis = lenis;
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis!.raf(t * 1000));
@@ -33,9 +33,10 @@ document.addEventListener('click', (e) => {
   const el = document.querySelector<HTMLElement>(id);
   if (!el) return;
   e.preventDefault();
+  (window as any).__closeModal?.(); // si el CTA viene desde la ficha ampliada, cerrarla primero
   const off = id === '#lista' ? -40 : 0;
-  if (lenis) lenis.scrollTo(el, { offset: off, duration: 1.4 }); else el.scrollIntoView();
-  if (id === '#lista') setTimeout(() => document.querySelector<HTMLElement>('[data-wl] .f-step.on input:not([type=radio])')?.focus({ preventScroll: true }), lenis ? 1300 : 50);
+  const focusForm = () => { if (id === '#lista') document.querySelector<HTMLElement>('[data-wl] .f-step.on input:not([type=radio]), [data-wl] .f-step.on input')?.focus({ preventScroll: true }); };
+  if (lenis) { lenis.start(); lenis.scrollTo(el, { offset: off, duration: 1.4, onComplete: focusForm }); } else { el.scrollIntoView(); focusForm(); }
   history.replaceState(null, '', id);
 });
 
@@ -57,17 +58,7 @@ document.querySelectorAll<HTMLElement>('[data-theme]').forEach((sec) => {
     onToggle: (s) => { if (s.isActive) hdr.classList.toggle('on-paper', sec.dataset.theme === 'paper'); },
   });
 });
-let lastY = 0;
-ScrollTrigger.create({
-  start: 0, end: 'max',
-  onUpdate: (s) => {
-    const y = s.scroll();
-    const down = y > lastY + 4, up = y < lastY - 4;
-    if (y > window.innerHeight * 1.2 && down) hdr.classList.add('hide');
-    else if (up || y < 200) hdr.classList.remove('hide');
-    lastY = y;
-  },
-});
+// el header queda siempre visible: es el CTA persistente en desktop
 
 // ── CTA fijo en celulares
 const stick = document.querySelector<HTMLElement>('[data-stick]');
@@ -93,7 +84,7 @@ const concept = document.querySelector<HTMLElement>('[data-concept]');
 const cbtn = document.querySelector<HTMLButtonElement>('[data-concept-btn]');
 if (concept && cbtn) {
   cbtn.addEventListener('click', () => { const o = concept.classList.toggle('open'); cbtn.setAttribute('aria-expanded', String(o)); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { concept.classList.remove('open'); cbtn.setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && concept.classList.contains('open')) { concept.classList.remove('open'); cbtn.setAttribute('aria-expanded', 'false'); cbtn.focus(); } });
   concept.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-demo]');
     if (!b) return;

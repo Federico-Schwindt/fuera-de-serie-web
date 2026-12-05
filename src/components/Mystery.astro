@@ -4,19 +4,22 @@ import { img } from '../lib/img';
 import { MYSTERY } from '../data/fds';
 ---
 <section class="s s--dark myst" id="expediente-08" data-theme="dark" aria-labelledby="myst-t" data-myst>
-  <div class="myst-glow" aria-hidden="true"></div>
-  <div class="myst-ink" aria-hidden="true">
-    {MYSTERY.clues.map((c, i) => (
-      <p class={`clue clue--${i + 1}`}><small>{c.k}</small>{c.t}</p>
-    ))}
-    <span class="smudge" style="left:38%;top:12%"></span>
-    <span class="smudge" style="left:62%;top:70%"></span>
-    <span class="smudge" style="left:20%;top:52%"></span>
+  <div class="myst-glow" aria-hidden="true" data-glow></div>
+  <div class="myst-lens" aria-hidden="true" data-lens-uv>
+    <div class="myst-ink" data-ink>
+      {MYSTERY.clues.map((c, i) => (
+        <p class={`clue clue--${i + 1}`}><small>{c.k}</small>{c.t}</p>
+      ))}
+      <span class="smudge" style="left:38%;top:12%"></span>
+      <span class="smudge" style="left:62%;top:70%"></span>
+      <span class="smudge" style="left:20%;top:52%"></span>
+    </div>
   </div>
-  <div class="myst-dark" aria-hidden="true"></div>
+  <div class="myst-dark" aria-hidden="true" data-dark></div>
 
   <div class="wrap myst-in">
     <div class="s-head"><span class="marker">05</span><span class="k">Expediente clasificado</span></div>
+    <ul class="sr-only">{MYSTERY.clues.map((c) => <li>{c.k}: {c.t}</li>)}</ul>
     <h2 id="myst-t" class="sr-only">Expediente 08, el último</h2>
     <p class="myst-big" aria-hidden="true">08<span class="fill">08</span></p>
     <p class="d-m myst-title">el último.</p>

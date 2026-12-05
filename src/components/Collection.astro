@@ -10,11 +10,11 @@ const masc = FRAGRANCES.filter((f) => f.kit === 'masc');
   <div class="wrap">
     <div class="col-head">
       <div>
-        <div class="s-head rv"><span class="marker">04</span><span class="k">Edición 001</span></div>
+        <div class="s-head rv"><span class="marker">03</span><span class="k">Edición 001</span></div>
         <h2 id="col-t" class="d-l rv" style="margin-top:22px">ocho expedientes.<br />dos carpetas.</h2>
       </div>
       <div class="col-note rv" data-lock-note>
-        <p data-lock-text><b>Las notas están clasificadas.</b> Se desclasifican solo para la lista de espera, antes del lanzamiento.</p>
+        <p data-lock-text><b>Las pistas están en las fotos. Las notas, clasificadas.</b> Se desclasifican solo para la lista de espera, antes del lanzamiento.</p>
         <a class="btn btn--sm" href="#lista" data-cta data-lock-cta>Desclasificar</a>
       </div>
     </div>
@@ -39,15 +39,14 @@ const masc = FRAGRANCES.filter((f) => f.kit === 'masc');
         <span class="dos-tab">Exp. {MYSTERY.n}</span>
         <div class="dos-ph">
           <Picture src={img('m08_uv')} alt="Un frasco dentro de una bolsa de evidencia sellada con cinta naranja que dice clasificado, bajo luz ultravioleta" widths={[420, 760]} sizes="(max-width: 900px) 82vw, 27vw" formats={['avif', 'webp']} loading="lazy" decoding="async" />
-          <span class="stamp" aria-hidden="true">Clasificado</span>
         </div>
         <div class="dos-body">
-          <div class="dos-top"><h3 id="dos-08" class="dos-name"><span class="redact" aria-hidden="true">████████</span><span class="sr-only">Nombre clasificado</span></h3><span class="dos-n">Nº 08 / 08</span></div>
-          <p class="dos-line">El último. Se revela el 17.12, solo para la lista.</p>
+          <div class="dos-top"><h3 id="dos-08" class="dos-name" data-08-name><span class="redact" aria-hidden="true">████████</span><span class="sr-only">Nombre clasificado</span></h3><span class="dos-n">Nº 08 / 08</span></div>
+          <p class="dos-line" data-08-line>El último. Se revela el 17.12, solo para la lista.</p>
           <dl>
-            <dt>Familia</dt><dd><span class="redact" aria-hidden="true">█████████████</span><span class="sr-only">clasificada</span></dd>
-            <dt>Tiraje</dt><dd>{BRAND.bottlesPerFragrance} frascos</dd>
-            <dt>Notas</dt><dd><span class="redact" aria-hidden="true">█████████████████</span><span class="sr-only">clasificadas</span></dd>
+            <dt>Familia</dt><dd data-08-family><span class="redact" aria-hidden="true">█████████████</span><span class="sr-only">clasificada</span></dd>
+            <dt>Tirada</dt><dd>{BRAND.bottlesPerFragrance} frascos</dd>
+            <dt>Notas</dt><dd data-08-notes><span class="redact" aria-hidden="true">█████████████████</span><span class="sr-only">clasificadas</span></dd>
           </dl>
           <a class="link dos-cta" href="#expediente-08">Ver el expediente 08 →</a>
         </div>

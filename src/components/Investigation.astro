@@ -2,8 +2,8 @@
 import { Picture } from 'astro:assets';
 import { img } from '../lib/img';
 const pols = [
-  { n: 1, src: 'lab1', alt: 'Manos con guantes negros dejando caer una gota de esencia en un vaso de precipitado sobre una balanza', cap: 'Gota por gota. Cada fórmula se pesa a mano.' },
-  { n: 2, src: 'lab2', alt: 'Gradilla con decenas de viales de prueba numerados, la mayoría tachados con una cruz', cap: 'Pruebas 097 a 142. La 097 se quedó.' },
+  { n: 1, src: 'lab1', alt: 'Manos con guantes negros dejando caer una gota de esencia en un vaso de precipitado sobre una balanza', cap: 'Gota por gota, hasta que nos convenza.' },
+  { n: 2, src: 'lab2', alt: 'Gradilla con decenas de viales de prueba numerados, la mayoría tachados con una cruz', cap: 'Más de 140 pruebas. La 097 se quedó.' },
   { n: 3, src: 'lab3', alt: 'Abanico de tiras de papel secante numeradas sobre un cuaderno de laboratorio', cap: 'Si no te hace preguntar qué es, se descarta.' },
   { n: 4, src: 'lab4', alt: 'Mesa de laboratorio de noche con vasos, embudo, frascos ámbar y una lámpara', cap: 'Laboratorio, 2:14 a. m. Otra vez.' },
 ];
@@ -12,17 +12,17 @@ const pols = [
   <div class="wrap">
     <div class="file-strip">
       <span class="k">[FDS] / 001</span>
-      <span class="k">Informe de investigación</span>
+      <span class="k fs-mid">Informe de investigación</span>
       <span class="k">Bs. As.</span>
     </div>
     <div class="inv-grid">
       <div>
-        <div class="s-head rv"><span class="marker">02</span><span class="k">La investigación</span></div>
+        <div class="s-head rv"><span class="marker">01</span><span class="k">La investigación</span></div>
         <h2 id="inv-t" class="d-l rv" style="margin-top:22px">siete meses.<br />más de 140 pruebas.<br /><span class="u-o">ocho sobrevivientes.</span></h2>
         <div class="memo typed rv">
           <p><span class="hl">Somos Jere y Abril.</span> Durante años vendimos perfumes y sentimos que todo se había vuelto demasiado masivo, igual, sin alma.</p>
           <p>Visitamos laboratorio tras laboratorio. Probamos una cantidad absurda de combinaciones. Descartamos todo lo que se pareciera a algo que ya existe.</p>
-          <p>Quedaron ocho. Cuatro femeninas y cuatro para ser los verdaderos fuera de serie: los que hacen que te pregunten qué perfume estás usando.</p>
+          <p>Quedaron ocho: cuatro femeninas y cuatro masculinas. Todas con una sola misión: que te pregunten qué perfume estás usando.</p>
           <p class="sig">— Jere &amp; Abril</p>
         </div>
         <table class="facts-table rv">

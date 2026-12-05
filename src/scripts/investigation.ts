@@ -42,9 +42,8 @@ export function initInvestigation() {
       trigger: board, start: 'top 75%', end: 'bottom 70%', scrub: 0.6,
       onUpdate: (s) => { const len = path.getTotalLength(); path.style.strokeDashoffset = String(len * (1 - s.progress)); },
     });
-    pols.forEach((p, i) => {
-      gsap.fromTo(p, { yPercent: 10 + i * 4 }, { yPercent: -8 - i * 3, ease: 'none', scrollTrigger: { trigger: board, start: 'top bottom', end: 'bottom top', scrub: true } });
-    });
+    // parallax de todo el tablero junto (las polaroids no se pisan entre sí)
+    gsap.fromTo(board, { y: 40 }, { y: -40, ease: 'none', scrollTrigger: { trigger: board, start: 'top bottom', end: 'bottom top', scrub: true } });
   }
   window.addEventListener('resize', () => { build(); }, { passive: true });
   ScrollTrigger.addEventListener('refresh', build);

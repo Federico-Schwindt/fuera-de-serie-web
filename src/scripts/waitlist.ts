@@ -30,6 +30,14 @@ export function initWaitlist() {
     return !msg;
   };
 
+  const radioRule = (name: string, msg: string) => {
+    const ok = !!radio(name);
+    const err = steps[i].querySelector<HTMLElement>('[data-err-radio]');
+    if (err) err.textContent = ok ? '' : msg;
+    if (!ok) steps[i].querySelector<HTMLInputElement>(`input[name="${name}"]`)?.focus();
+    return ok;
+  };
+
   const rules: Record<number, () => boolean> = {
     0: () => setErr('name', val('name').split(/\s+/).filter(Boolean).length < 2 ? 'Necesitamos nombre y apellido.' : ''),
     1: () => {
@@ -39,18 +47,18 @@ export function initWaitlist() {
       return a && b;
     },
     2: () => {
-      const a = setErr('street', /\d/.test(val('street')) && val('street').length > 4 ? '' : 'Calle y número, por favor.');
+      const a = setErr('street', /(\d|s\/n)/i.test(val('street')) && val('street').length > 4 ? '' : 'Calle y número (o s/n), por favor.');
       const b = setErr('city', val('city').length > 1 ? '' : 'Falta la localidad.');
       const c = setErr('province', val('province') ? '' : 'Elegí la provincia.');
       const d = setErr('zip', /^[A-Za-z]?\d{4}[A-Za-z]{0,3}$/.test(val('zip').replace(/\s/g, '')) ? '' : 'Código postal inválido (ej. 1414 o C1414ABC).');
       return a && b && c && d;
     },
-    3: () => !!radio('kit'),
-    4: () => !!radio('mode'),
+    3: () => radioRule('kit', 'Elegí una carpeta para seguir.'),
+    4: () => radioRule('mode', 'Elegí si reservás o pagás ahora.'),
   };
 
   const summary = () => {
-    const k = (radio('kit') || 'fem') as KitId, m = radio('mode') || 'prepay';
+    const k = (radio('kit') || 'fem') as KitId, m = radio('mode');
     const st = stageNow();
     form.querySelectorAll<HTMLElement>('[data-mode-price]').forEach((el) => {
       const mode = el.dataset.modePrice!;
@@ -64,6 +72,7 @@ export function initWaitlist() {
     const s = form.querySelector<HTMLElement>('[data-summary]')!;
     const fp = finalPrice(k, m);
     const save = KITS[k].price - fp;
+    if (!radio('kit') || !m) { s.innerHTML = '<div><span>Elegí una opción para ver el total.</span></div>'; return; }
     s.innerHTML = `<div><span>${KITS[k].name}</span><span>${KITS[k].content}</span></div>
       <div><span>Modalidad</span><span>${m === 'prepay' ? 'Pago ahora' : 'Reserva sin pago'}</span></div>
       ${m === 'prepay' && save > 0 ? `<div><span>Ahorro preventa</span><span>− ${money(save)}</span></div>` : ''}
@@ -84,7 +93,7 @@ export function initWaitlist() {
     }
   };
 
-  form.addEventListener('change', () => summary());
+  form.addEventListener('change', (e) => { summary(); const err = (e.target as HTMLElement).closest('.f-step')?.querySelector<HTMLElement>('[data-err-radio]'); if (err) err.textContent = ''; });
   form.addEventListener('input', (e) => {
     const t = e.target as HTMLInputElement;
     if (t.closest('.fld.bad')) setErr(t.name, '');

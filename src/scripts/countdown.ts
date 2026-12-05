@@ -9,7 +9,6 @@ const inline = (ms: number) => { const t = split(ms); return `${pad(t.d)}d ${pad
 
 export function initCountdowns() {
   const boxes = [...document.querySelectorAll<HTMLElement>('[data-cd]')];
-  const inl = [...document.querySelectorAll<HTMLElement>('[data-cd-inline]')];
   const ladderLabel = document.querySelector<HTMLElement>('[data-ladder-label]');
   let wasOpen = isOpen();
 
@@ -18,14 +17,21 @@ export function initCountdowns() {
     const left = launchAt() - now;
     const open = left <= 0;
     const t = split(left);
+    document.querySelectorAll<HTMLElement>('[data-cd-label]').forEach((l) => { l.textContent = open ? 'La venta está abierta · solo lista' : 'La venta se abre en'; });
     for (const b of boxes) {
+      b.classList.toggle('is-open', open);
       for (const u of ['d', 'h', 'm', 's'] as const) {
         const el = b.querySelector<HTMLElement>(`[data-u="${u}"]`);
         if (el) { const v = pad(t[u]); if (el.textContent !== v) el.textContent = v; }
       }
       b.setAttribute('aria-label', open ? 'El expediente ya está abierto' : `Faltan ${t.d} días, ${t.h} horas y ${t.m} minutos`);
     }
-    for (const el of inl) {
+    document.querySelectorAll<HTMLElement>('[data-cd-wrap]').forEach((w) => {
+      if (!w.dataset.orig) w.dataset.orig = w.innerHTML;
+      if (open && !w.dataset.isOpen) { w.dataset.isOpen = '1'; w.innerHTML = '<b style="color:var(--orange)">Venta abierta</b> · solo lista'; }
+      if (!open && w.dataset.isOpen) { delete w.dataset.isOpen; w.innerHTML = w.dataset.orig!; }
+    });
+    for (const el of document.querySelectorAll<HTMLElement>('[data-cd-inline]')) {
       const inLadder = !!el.closest('.ladder-cd');
       if (inLadder) {
         const end = stageEnd();
