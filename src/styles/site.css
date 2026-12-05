@@ -368,8 +368,10 @@ button.link { background: none; border: 0; border-bottom: 1px solid currentColor
   opacity: .9; text-shadow: 0 0 1px currentColor;
 }
 .dos .stamp { right: 14px; top: 14px; color: var(--orange); background: rgba(246,242,234,.08); mix-blend-mode: normal; }
-.dos-sep { width: clamp(220px, 20vw, 300px); flex: none; display: grid; align-content: center; gap: 18px; padding: 0 10px; }
-.dos-sep .d-m { color: var(--fg-p); }
+.dos-sep { width: clamp(260px, 24vw, 400px); flex: none; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: 18px; padding: 0 clamp(8px, 1.2vw, 20px) 0 0; }
+.dos-sep > * { min-width: 0; margin: 0; }
+/* el título entra entero en la columna: nunca se mete debajo de la ficha siguiente */
+.dos-sep .d-m { color: var(--fg-p); font-size: clamp(32px, 3.3vw, 62px); overflow-wrap: break-word; }
 .swipe-hint { display: none; }
 @media (max-width: 900px) { .swipe-hint { display: inline-flex; gap: 8px; align-items: center; margin: 4px 0 0; color: var(--orange-ink); } .swipe-hint i { font-style: normal; animation: nudge 1.6s var(--ease) infinite; } }
 @keyframes nudge { 50% { transform: translateX(6px); } }
