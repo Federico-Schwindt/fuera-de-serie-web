@@ -19,9 +19,9 @@ const rail = ['Vidrio', 'Fondo', 'Corazón', 'Salida', 'Maceración', 'Lote'];
             <source media="(max-width: 900px)" srcset={`${BASE}media/chap/c${i + 1}-m.webp`} />
             <img src={`${BASE}media/chap/c${i + 1}.webp`} alt="" width="1600" height="900" loading="lazy" decoding="async" />
           </picture>
-          <video muted playsinline preload="none" disablepictureinpicture data-d={`${BASE}media/chap/c${i + 1}.mp4`} data-m={`${BASE}media/chap/c${i + 1}-m.mp4`}></video>
         </div>
       ))}
+      <canvas class="build-gl" data-build-gl></canvas>
     </div>
     <div class="build-ui">
       <div class="build-title">
