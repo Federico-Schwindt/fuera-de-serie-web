@@ -1,0 +1,125 @@
+---
+import { KITS, PROVINCES, money, prepayPrice } from '../data/fds';
+const perks = [
+  'Conocés las notas de las ocho fragancias antes del lanzamiento.',
+  'Ves el expediente 08 el día que se revela. El resto, no.',
+  'La primera edición se vende solo a la lista.',
+  '15% off si pagás por adelantado, con el precio congelado.',
+  'Te avisamos por WhatsApp, no en un mail perdido.',
+];
+const kitOpts = [KITS.fem, KITS.masc, KITS.full];
+---
+<section class="s s--dark wl" id="lista" data-theme="dark" aria-labelledby="wl-t">
+  <div class="wrap wl-grid">
+    <div>
+      <div class="s-head rv"><span class="marker">07</span><span class="k">Lista de espera</span></div>
+      <h2 id="wl-t" class="d-l rv" style="margin-top:22px">abrí tu<br />expediente.</h2>
+      <p class="typed rv" style="color:var(--fg-d2);max-width:30em;margin:26px 0 0">Dejá tus datos y quedás adentro. Si pagás ahora, congelás el precio de preventa con 15% off. Si no, te guardamos el lugar y te escribimos cuando abra.</p>
+      <ul class="perks rv">
+        {perks.map((p, i) => <li><span>{String(i + 1).padStart(2, '0')}</span>{p}</li>)}
+      </ul>
+    </div>
+
+    <div class="form-card rv" data-form-card>
+      <form class="wl-form" data-wl novalidate aria-describedby="wl-legal">
+        <div class="f-top">
+          <span class="k">Interrogatorio · <span data-step-n>1</span>/5</span>
+          <span class="f-prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span>
+        </div>
+
+        <fieldset class="f-step on" data-step="0" style="border:0;padding:0;margin:0">
+          <legend class="f-q">¿Quién sos?</legend>
+          <p class="f-sub">Como figura en tu DNI, para el envío.</p>
+          <div class="fld"><label for="f-name">Nombre y apellido</label><input id="f-name" name="name" autocomplete="name" required minlength="3" placeholder="Abril Rodríguez" /><span class="err" data-err></span></div>
+        </fieldset>
+
+        <fieldset class="f-step" data-step="1" style="border:0;padding:0;margin:0">
+          <legend class="f-q">¿Cómo te ubicamos?</legend>
+          <p class="f-sub">Por WhatsApp te avisamos la apertura y el envío.</p>
+          <div class="fld"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="vos@mail.com" /><span class="err" data-err></span></div>
+          <div class="fld"><label for="f-wa">WhatsApp (con código de área)</label><input id="f-wa" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required placeholder="11 5555 5555" /><span class="err" data-err></span></div>
+        </fieldset>
+
+        <fieldset class="f-step" data-step="2" style="border:0;padding:0;margin:0">
+          <legend class="f-q">¿A dónde mandamos la evidencia?</legend>
+          <p class="f-sub">Envíos a todo el país.</p>
+          <div class="row3">
+            <div class="fld"><label for="f-street">Calle y número</label><input id="f-street" name="street" autocomplete="address-line1" required placeholder="Av. Corrientes 1234" /><span class="err" data-err></span></div>
+            <div class="fld"><label for="f-apt">Piso / depto <span style="opacity:.6">(opcional)</span></label><input id="f-apt" name="apt" autocomplete="address-line2" placeholder="4° B" /></div>
+          </div>
+          <div class="fld"><label for="f-city">Localidad</label><input id="f-city" name="city" autocomplete="address-level2" required placeholder="Palermo, CABA" /><span class="err" data-err></span></div>
+          <div class="row2">
+            <div class="fld"><label for="f-prov">Provincia</label>
+              <select id="f-prov" name="province" autocomplete="address-level1" required>
+                <option value="">Elegí</option>
+                {PROVINCES.map((p) => <option value={p}>{p}</option>)}
+              </select><span class="err" data-err></span></div>
+            <div class="fld"><label for="f-cp">Código postal</label><input id="f-cp" name="zip" autocomplete="postal-code" required placeholder="C1414" /><span class="err" data-err></span></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="f-step" data-step="3" style="border:0;padding:0;margin:0">
+          <legend class="f-q">¿Qué carpeta querés?</legend>
+          <p class="f-sub">Kit descubrimiento, 5 ml por fragancia.</p>
+          <div class="opts" role="radiogroup">
+            {kitOpts.map((k, i) => (
+              <label class="opt">
+                <input type="radio" name="kit" value={k.id} checked={i === 0} />
+                <span class="dot" aria-hidden="true"></span>
+                <span><b>{k.name}</b><small>{k.content}{k.id === 'masc' ? ' · incluye el 08' : ''}{k.id === 'full' ? ' · incluye el 08' : ''}</small></span>
+                <span class="p" data-opt-price={k.price}>{money(prepayPrice(k.price))}<s>{money(k.price)}</s></span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="f-step" data-step="4" style="border:0;padding:0;margin:0">
+          <legend class="f-q">¿Reservás o asegurás?</legend>
+          <p class="f-sub">Las dos opciones te dan acceso a las notas y al 08.</p>
+          <div class="opts" role="radiogroup">
+            <label class="opt">
+              <input type="radio" name="mode" value="prepay" checked />
+              <span class="dot" aria-hidden="true"></span>
+              <span><b>Pagar ahora · 15% off</b><small>Precio de preventa congelado. Tu kit sale primero.</small></span>
+              <span class="p" data-mode-price="prepay"></span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="mode" value="reserve" />
+              <span class="dot" aria-hidden="true"></span>
+              <span><b>Reservar mi lugar</b><small>Sin pagar nada hoy. Comprás el 17.12 a precio de lanzamiento.</small></span>
+              <span class="p" data-mode-price="reserve"></span>
+            </label>
+          </div>
+          <div class="summary" data-summary></div>
+        </fieldset>
+
+        <div class="f-nav">
+          <button class="f-back" type="button" data-back hidden>← Atrás</button>
+          <button class="btn" type="submit" data-next>Siguiente <span class="arr" aria-hidden="true">→</span></button>
+        </div>
+        <p class="f-legal" id="wl-legal">Usamos tus datos solo para tu pedido y para avisarte de Fuera de Serie. Nada de spam. Podés salir de la lista cuando quieras.</p>
+      </form>
+
+      <div class="ficha" data-ficha tabindex="-1" aria-live="polite">
+        <div class="ficha-head">
+          <div><span class="k">Ficha de ingreso</span><p class="d-s" style="margin:8px 0 0" data-f-id>FDS-001-0000</p></div>
+          <span class="stamp">Acceso concedido</span>
+        </div>
+        <dl>
+          <dt>Nombre</dt><dd data-f-name></dd>
+          <dt>Carpeta</dt><dd data-f-kit></dd>
+          <dt>Modalidad</dt><dd data-f-mode></dd>
+          <dt>Envío a</dt><dd data-f-addr></dd>
+          <dt>Precio</dt><dd data-f-price></dd>
+        </dl>
+        <p class="typed" style="margin:0;color:var(--fg-p2)">Listo: las notas de la colección ya están desclasificadas para vos. El 17.12 se abre el 08.</p>
+        <div class="pay-sim" data-pay-sim role="status"></div>
+        <div class="ficha-actions">
+          <button class="btn" type="button" data-pay>Pagar ahora <span class="arr" aria-hidden="true">→</span></button>
+          <a class="btn btn--ghost" href="#coleccion" data-see-notes>Ver las notas</a>
+          <a class="btn btn--ghost" href="#" data-wa hidden target="_blank" rel="noopener">Confirmar por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

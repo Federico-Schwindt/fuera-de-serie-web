@@ -1,0 +1,26 @@
+---
+const lines = [
+  { k: 'Declaración 01', t: 'Durante años vendimos las marcas que todos conocen. Iba muy bien.' },
+  { k: 'Declaración 02', t: 'Justamente por eso lo dejamos.' },
+  { k: 'Declaración 03', t: 'Los veíamos en todos lados. Los olíamos en todos lados.' },
+  { k: 'Declaración 04', t: 'Así que tomamos una decisión que comercialmente no tiene sentido:' },
+  { k: 'La decisión', t: 'menos de 100 frascos por fragancia.' },
+];
+---
+<section class="s s--dark mani" id="manifiesto" data-theme="dark" aria-label="Manifiesto">
+  <div class="mani-stick">
+    <canvas class="mani-dots" aria-hidden="true"></canvas>
+    <div class="mani-lines">
+      {lines.map((l) => (
+        <div class="mani-line"><span class="k">{l.k}</span><p class="d-m">{l.t}</p></div>
+      ))}
+      <div class="mani-stat">
+        <p class="k k--o" style="margin:0 0 18px">Hicimos la cuenta</p>
+        <p class="big"><small>1 de cada</small><br />580.834</p>
+        <p class="typed" style="color:var(--fg-d2)">argentinos podría oler como vos si conseguís un fuera de serie. <br /><span style="opacity:.6">46,5 millones ÷ 80 frascos.</span></p>
+      </div>
+    </div>
+    <div class="mani-you k k--o" aria-hidden="true"><span>← este punto sos vos</span></div>
+    <div class="mani-prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>

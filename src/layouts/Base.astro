@@ -1,0 +1,41 @@
+---
+import '../styles/site.css';
+import { getImage } from 'astro:assets';
+import { img, BASE } from '../lib/img';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const og = await getImage({ src: img('master_a'), width: 1200, height: 630, fit: 'cover', position: 'center', format: 'jpg', quality: 82 });
+const site = new URL(BASE, Astro.site).href;
+---
+<!doctype html>
+<html lang="es-AR" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b0a09" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="canonical" href={site} />
+    <link rel="icon" href={`${BASE}favicon.svg`} type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={site} />
+    <meta property="og:image" content={new URL(og.src, Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="image" href={`${BASE}media/hero/d/001.webp`} media="(min-width: 901px)" fetchpriority="high" />
+    <link rel="preload" as="image" href={`${BASE}media/hero/m/001.webp`} media="(max-width: 900px)" fetchpriority="high" />
+    <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#lista">Saltar a la lista de espera</a>
+    <slot />
+    <div class="grain" aria-hidden="true"></div>
+    <script>
+      import '../scripts/app';
+    </script>
+  </body>
+</html>

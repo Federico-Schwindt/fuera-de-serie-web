@@ -1,0 +1,30 @@
+---
+import { Picture } from 'astro:assets';
+import { img } from '../lib/img';
+import { BRAND, type Fragrance } from '../data/fds';
+interface Props { f: Fragrance }
+const { f } = Astro.props;
+const bars = (arr: string[]) => '█'.repeat(Math.max(5, Math.round(arr.join(', ').length * 0.6)));
+const rows: [string, 'top' | 'heart' | 'base'][] = [['Salida', 'top'], ['Corazón', 'heart'], ['Fondo', 'base']];
+---
+<article class="dos" data-dos={f.n} aria-labelledby={`dos-${f.n}`}>
+  <span class="dos-tab">Exp. {f.n}</span>
+  <div class="dos-ph" data-lens>
+    <Picture src={img(f.img)} alt={`Frasco Nº ${f.n} de Fuera de Serie, ${f.name}, fotografiado como evidencia junto a sus materias primas`} widths={[420, 760, 1200]} sizes="(max-width: 900px) 82vw, 27vw" formats={['avif', 'webp']} loading="lazy" decoding="async" />
+  </div>
+  <div class="dos-body">
+    <div class="dos-top"><h3 id={`dos-${f.n}`} class="dos-name">{f.name.toLowerCase()}</h3><span class="dos-n">Nº {f.n} / 08</span></div>
+    <p class="dos-line">“{f.line}”</p>
+    <dl>
+      <dt>Familia</dt><dd>{f.family}</dd>
+      <dt>Tiraje</dt><dd>{BRAND.bottlesPerFragrance} frascos</dd>
+      {rows.map(([label, key]) => (
+        <>
+          <dt>{label}</dt>
+          <dd data-note={`${f.n}:${key}`}><span class="redact" aria-hidden="true">{bars(f.notes[key])}</span><span class="sr-only">clasificada</span></dd>
+        </>
+      ))}
+    </dl>
+    <button class="link dos-cta" type="button" data-open={f.n}>Abrir expediente →</button>
+  </div>
+</article>

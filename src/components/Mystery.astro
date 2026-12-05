@@ -1,0 +1,42 @@
+---
+import { Picture } from 'astro:assets';
+import { img } from '../lib/img';
+import { MYSTERY } from '../data/fds';
+---
+<section class="s s--dark myst" id="expediente-08" data-theme="dark" aria-labelledby="myst-t" data-myst>
+  <div class="myst-glow" aria-hidden="true"></div>
+  <div class="myst-ink" aria-hidden="true">
+    {MYSTERY.clues.map((c, i) => (
+      <p class={`clue clue--${i + 1}`}><small>{c.k}</small>{c.t}</p>
+    ))}
+    <span class="smudge" style="left:38%;top:12%"></span>
+    <span class="smudge" style="left:62%;top:70%"></span>
+    <span class="smudge" style="left:20%;top:52%"></span>
+  </div>
+  <div class="myst-dark" aria-hidden="true"></div>
+
+  <div class="wrap myst-in">
+    <div class="s-head"><span class="marker">05</span><span class="k">Expediente clasificado</span></div>
+    <h2 id="myst-t" class="sr-only">Expediente 08, el último</h2>
+    <p class="myst-big" aria-hidden="true">08<span class="fill">08</span></p>
+    <p class="d-m myst-title">el último.</p>
+    <p class="myst-copy typed">Lo encontramos al final, cuando ya no lo buscábamos. Es el único de la colección que no vas a poder conocer hasta el 17 de diciembre. Y solo si estás en la lista.</p>
+    <p class="myst-hint" data-myst-hint>Pasá la linterna: dejamos pistas.</p>
+
+    <div class="cd" data-cd role="timer" aria-live="off" style="justify-content:center">
+      <div><b data-u="d">--</b><small>días</small></div><i>:</i>
+      <div><b data-u="h">--</b><small>horas</small></div><i>:</i>
+      <div><b data-u="m">--</b><small>min</small></div><i>:</i>
+      <div><b data-u="s">--</b><small>seg</small></div>
+    </div>
+
+    <div class="myst-state" data-myst-state aria-live="polite">
+      <div class="myst-photo">
+        <Picture src={img('m08_uv')} alt="Frasco 08 sellado en una bolsa de evidencia" widths={[420, 760]} sizes="360px" formats={['avif', 'webp']} loading="lazy" decoding="async" />
+        <span class="stamp" aria-hidden="true">Acceso restringido</span>
+      </div>
+      <p class="typed" style="margin:0;max-width:30em;color:var(--fg-d2)" data-myst-msg>Su nombre y sus notas se revelan cuando termine la cuenta regresiva. Solo para las personas de la lista.</p>
+      <a class="btn" href="#lista" data-cta data-myst-cta>Quiero verlo el 17.12 <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>

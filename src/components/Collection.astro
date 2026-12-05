@@ -1,0 +1,57 @@
+---
+import { Picture } from 'astro:assets';
+import { img } from '../lib/img';
+import { FRAGRANCES, MYSTERY, BRAND } from '../data/fds';
+import Dossier from './Dossier.astro';
+const fem = FRAGRANCES.filter((f) => f.kit === 'fem');
+const masc = FRAGRANCES.filter((f) => f.kit === 'masc');
+---
+<section class="s s--paper col" id="coleccion" data-theme="paper" aria-labelledby="col-t">
+  <div class="wrap">
+    <div class="col-head">
+      <div>
+        <div class="s-head rv"><span class="marker">04</span><span class="k">Edición 001</span></div>
+        <h2 id="col-t" class="d-l rv" style="margin-top:22px">ocho expedientes.<br />dos carpetas.</h2>
+      </div>
+      <div class="col-note rv" data-lock-note>
+        <p data-lock-text><b>Las notas están clasificadas.</b> Se desclasifican solo para la lista de espera, antes del lanzamiento.</p>
+        <a class="btn btn--sm" href="#lista" data-cta data-lock-cta>Desclasificar</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-pin" data-col-pin>
+    <div class="col-track" data-col-track>
+      <div class="dos-sep">
+        <span class="k">Carpeta A</span>
+        <p class="d-m">femenina.</p>
+        <p class="typed" style="margin:0;color:var(--fg-p2)">01 — 04 · luminosas, gourmand, verdes y de piel.</p>
+        <p class="k swipe-hint" aria-hidden="true">Deslizá <i>→</i></p>
+      </div>
+      {fem.map((f) => <Dossier f={f} />)}
+      <div class="dos-sep">
+        <span class="k">Carpeta B</span>
+        <p class="d-m">masculina.</p>
+        <p class="typed" style="margin:0;color:var(--fg-p2)">05 — 08 · marinas, cuero, humo y una que no podemos contar.</p>
+      </div>
+      {masc.map((f) => <Dossier f={f} />)}
+      <article class="dos dos--x" data-dos="08" aria-labelledby="dos-08">
+        <span class="dos-tab">Exp. {MYSTERY.n}</span>
+        <div class="dos-ph">
+          <Picture src={img('m08_uv')} alt="Un frasco dentro de una bolsa de evidencia sellada con cinta naranja que dice clasificado, bajo luz ultravioleta" widths={[420, 760]} sizes="(max-width: 900px) 82vw, 27vw" formats={['avif', 'webp']} loading="lazy" decoding="async" />
+          <span class="stamp" aria-hidden="true">Clasificado</span>
+        </div>
+        <div class="dos-body">
+          <div class="dos-top"><h3 id="dos-08" class="dos-name"><span class="redact" aria-hidden="true">████████</span><span class="sr-only">Nombre clasificado</span></h3><span class="dos-n">Nº 08 / 08</span></div>
+          <p class="dos-line">El último. Se revela el 17.12, solo para la lista.</p>
+          <dl>
+            <dt>Familia</dt><dd><span class="redact" aria-hidden="true">█████████████</span><span class="sr-only">clasificada</span></dd>
+            <dt>Tiraje</dt><dd>{BRAND.bottlesPerFragrance} frascos</dd>
+            <dt>Notas</dt><dd><span class="redact" aria-hidden="true">█████████████████</span><span class="sr-only">clasificadas</span></dd>
+          </dl>
+          <a class="link dos-cta" href="#expediente-08">Ver el expediente 08 →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
